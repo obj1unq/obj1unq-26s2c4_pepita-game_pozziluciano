@@ -17,6 +17,14 @@ object tablero {
             self.error(position.toString() + " no es atravesable")
         }
     }
+
+    method validarSiguientePosicion(position) {
+
+        self.validarDentro(position)
+        self.validarAtravesable(position)
+
+    }
+
 }
 
 
