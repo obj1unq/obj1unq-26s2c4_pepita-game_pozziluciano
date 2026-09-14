@@ -1,4 +1,5 @@
 import game.*
+
 object tablero {
     
     method validarDentro(position) {
@@ -10,7 +11,23 @@ object tablero {
     method dentro(position) {
         return position.x().between(0, game.width() -1) and position.y().between(0, game.height() -1 )
     }
+
+    method validarAtravesable(position) {
+       if (not game.getObjectsIn(position).all({visual => visual.esAtravesable()})) { 
+            self.error(position.toString() + " no es atravesable")
+        }
+    }
+
+    method validarSiguientePosicion(position) {
+
+        self.validarDentro(position)
+        self.validarAtravesable(position)
+
+    }
+
 }
+
+
 
 object arriba {
 
